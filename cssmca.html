@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rounded Shape with Rectangles</title>
+    <style>
+        body {
+            /* Remove centering styles */
+            margin: 0;
+            padding: 20px; /* Add some padding from the edge of the page */
+            background-color: #ffffff;
+        }
+
+        .main-container {
+            width: 200px;
+            height: 300px;
+            background: linear-gradient(to bottom, #ff9933, #ffcc66);
+            /* Complete red border */
+            border: 5px solid red;
+            border-radius: 150% / 100% 100% 0 0;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            align-items: center;
+            padding-bottom: 20px;
+            gap: 15px;
+            /* White border glow for main container */
+            box-shadow: 0 0 10px white, 0 4px 8px rgba(0, 0, 0, 0.2);
+            /* To ensure it stays on the left */
+            margin-right: auto;
+        }
+
+        .rectangle {
+            width: 80%;
+            height: 50px;
+            border: 2px dashed white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: sans-serif;
+            font-weight: bold;
+            color: white;
+            border-radius: 5px;
+            box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.3), 0 0 5px white; /* White border glow for boxes */
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+        }
+
+        .red {
+            background-color: #ff0000;
+
+        }
+
+        .yellow {
+            background-color: #ffff00;
+            color: black;
+            text-shadow: none;
+          
+        }
+
+        .green {
+            background-color: #008000;
+            color: yellow;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="main-container">
+        <div class="rectangle red">MCA</div>
+        <div class="rectangle yellow">BCA</div>
+        <div class="rectangle green">BBA</div>
+    </div>
+
+</body>
+</html>

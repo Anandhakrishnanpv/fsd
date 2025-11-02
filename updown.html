@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Counter</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    display: flex;
+    height: 100vh;
+    margin: 0;
+    justify-content: center;
+    align-items: center;
+    background: #fff;
+  }
+  .container {
+    text-align: center;
+  }
+  #counter {
+    font-size: 48px;
+    border: 2px solid red;
+    width: 60px;
+    margin: 0 auto 15px;
+    padding: 10px 0;
+    font-weight: bold;
+  }
+  button {
+    margin: 0 5px;
+    padding: 5px 15px;
+    font-size: 14px;
+    cursor: pointer;
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <div id="counter">0</div>
+    <button id="increaseBtn">Increase</button>
+    <button id="decreaseBtn">Decrease</button>
+  </div>
+
+<script>
+  const counter = document.getElementById('counter');
+  const increaseBtn = document.getElementById('increaseBtn');
+  const decreaseBtn = document.getElementById('decreaseBtn');
+
+  let count = 0;
+
+  increaseBtn.addEventListener('click', () => {
+    count++;
+    counter.textContent = count;
+  });
+
+  decreaseBtn.addEventListener('click', () => {
+    count--;
+    counter.textContent = count;
+  });
+</script>
+</body>
+</html>

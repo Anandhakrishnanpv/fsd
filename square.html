@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Squares and Cubes Table</title>
+<style>
+  table {
+    border-collapse: collapse;
+    margin: 20px auto;
+    width: 300px;
+  }
+  th, td {
+    border: 1px solid #444;
+    padding: 8px;
+    text-align: center;
+  }
+  th {
+    background-color: #eee;
+  }
+</style>
+</head>
+<body>
+
+<div id="table-container"></div>
+
+<script>
+  function generateTable() {
+    let html = '<table>';
+    html += '<tr><th>Number</th><th>Square</th><th>Cube</th></tr>';
+
+    for (let i = 0; i <= 10; i++) {
+      let square = i ** 2;
+      let cube = i ** 3;
+      html += `<tr><td>${i}</td><td>${square}</td><td>${cube}</td></tr>`;
+    }
+
+    html += '</table>';
+    return html;
+  }
+
+  document.getElementById('table-container').innerHTML = generateTable();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Doctor Appointment Form</title>
+</head>
+<body>
+
+  <!-- Title -->
+  <center>
+    <h1>Doctor Appointment Form</h1>
+    <hr color="red" size="3" width="70%">
+  </center>
+
+  <!-- Layout: Image (Left) and Form (Right) -->
+  <table width="100%" cellpadding="20" cellspacing="0" border="0">
+    <tr valign="top">
+      
+      <!-- Left Side: Doctor Image -->
+      <td width="40%" align="center" valign="top">
+        <img src="Doc.png" alt="Doctor" width="80%">
+      </td>
+
+      <!-- Right Side: Form -->
+      <td width="60%" valign="top" align="left">
+        <form action="#" method="post">
+          <table cellpadding="12" cellspacing="0" border="0" width="100%">
+            
+            <!-- Appointment Date -->
+            <tr>
+              <td width="35%">Appointment Date</td>
+              <td><input type="date" name="appointment_date"></td>
+            </tr>
+
+            <!-- Appointment Time -->
+            <tr>
+              <td>Appointment Time</td>
+              <td><input type="time" name="appointment_time"></td>
+            </tr>
+
+            <!-- Name -->
+            <tr>
+              <td>Name</td>
+              <td>
+                <input type="text" name="first_name" placeholder="First" size="20">
+                &nbsp;&nbsp;
+                <input type="text" name="last_name" placeholder="Last" size="20">
+              </td>
+            </tr>
+
+            <!-- Gender -->
+            <tr>
+              <td>Gender</td>
+              <td>
+                <label><input type="radio" name="gender" value="Male"> Male</label>
+                &nbsp;&nbsp;&nbsp;
+                <label><input type="radio" name="gender" value="Female"> Female</label>
+              </td>
+            </tr>
+
+            <!-- Phone -->
+            <tr>
+              <td>Phone</td>
+              <td><input type="tel" name="phone" placeholder="##########" size="25"></td>
+            </tr>
+
+            <!-- Address -->
+            <tr>
+              <td>Address</td>
+              <td>
+                <input type="text" name="city" placeholder="City" size="20">
+                &nbsp;&nbsp;
+                <input type="text" name="state" placeholder="State" size="20">
+              </td>
+            </tr>
+
+            <!-- Your Query -->
+            <tr>
+              <td valign="top">Your Query</td>
+              <td><textarea name="query" rows="5" cols="50"></textarea></td>
+            </tr>
+
+            <!-- Appointment Type -->
+            <tr>
+              <td valign="top">Appointment Type</td>
+              <td>
+                <b>Select which appointment type(s) you require:</b><br><br>
+                <label><input type="checkbox" name="type_cervix"> Cervix checkup</label><br><br>
+                <label><input type="checkbox" name="type_heart"> Heart checkup</label><br><br>
+                <label><input type="checkbox" name="type_eye"> Eye check-up</label><br><br>
+                <label><input type="checkbox" name="type_hearing"> Hearing Test</label>
+              </td>
+            </tr>
+
+            <!-- Submit -->
+            <tr>
+              <td></td>
+              <td><input type="submit" value="Send"></td>
+            </tr>
+
+          </table>
+        </form>
+      </td>
+    </tr>
+  </table>
+
+</body>
+</html>

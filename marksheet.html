@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Mark-Sheet Calculator</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    padding: 20px;
+  }
+  table {
+    width: 400px;
+    border-collapse: collapse;
+    margin: 0 auto;
+  }
+  th {
+    text-align: center;
+    font-weight: bold;
+    font-size: 1.1em;
+    padding-bottom: 10px;
+  }
+  td {
+    padding: 6px;
+    border: 1px solid #ccc;
+  }
+  input[type="number"], input[readonly] {
+    width: 80px;
+    padding: 5px;
+    font-size: 1em;
+  }
+  input[readonly] {
+    background-color: #f5f5f5;
+    border: 1px solid #ccc;
+  }
+  .calculate-btn {
+    text-align: center;
+    padding-top: 10px;
+  }
+  button {
+    padding: 8px 20px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+</style>
+</head>
+<body>
+
+<table>
+  <thead>
+    <tr><th colspan="3">Mark-Sheet Calculator</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Hindi</td>
+      <td><input type="number" id="hindi" min="0" max="100" /></td>
+      <td>(Max: 100)</td>
+    </tr>
+    <tr>
+      <td>English</td>
+      <td><input type="number" id="english" min="0" max="100" /></td>
+      <td>(Max: 100)</td>
+    </tr>
+    <tr>
+      <td>Maths</td>
+      <td><input type="number" id="maths" min="0" max="100" /></td>
+      <td>(Max: 100)</td>
+    </tr>
+    <tr>
+      <td>Science</td>
+      <td><input type="number" id="science" min="0" max="100" /></td>
+      <td>(Max: 100)</td>
+    </tr>
+    <tr>
+      <td>Art</td>
+      <td><input type="number" id="art" min="0" max="100" /></td>
+      <td>(Max: 100)</td>
+    </tr>
+    <tr>
+      <td>Computer</td>
+      <td><input type="number" id="computer" min="0" max="100" /></td>
+      <td>(Max: 100)</td>
+    </tr>
+    <tr>
+      <td>Total</td>
+      <td><input type="number" id="total" readonly /></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Percentage</td>
+      <td><input type="text" id="percentage" readonly /></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Grade</td>
+      <td><input type="text" id="grade" readonly /></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td colspan="3" class="calculate-btn">
+        <button onclick="calculateMarks()">Calculate</button>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<script>
+function calculateMarks() {
+  const subjects = ['hindi', 'english', 'maths', 'science', 'art', 'computer'];
+  let totalMarks = 0;
+  let maxTotal = subjects.length * 100;
+
+  for (let sub of subjects) {
+    const val = document.getElementById(sub).value;
+    const mark = parseInt(val);
+
+    if (isNaN(mark) || mark < 0 || mark > 100) {
+      alert(`Please enter a valid mark between 0 and 100 for ${sub.charAt(0).toUpperCase() + sub.slice(1)}.`);
+      return;
+    }
+
+    totalMarks += mark;
+  }
+
+  const percentage = (totalMarks / maxTotal) * 100;
+
+  // Assign grade based on percentage
+  let grade = '';
+  if (percentage >= 90) grade = 'A+';
+  else if (percentage >= 80) grade = 'A';
+  else if (percentage >= 70) grade = 'B+';
+  else if (percentage >= 60) grade = 'B';
+  else if (percentage >= 50) grade = 'C';
+  else if (percentage >= 35) grade = 'Pass';
+  else grade = 'Fail';
+
+  document.getElementById('total').value = totalMarks;
+  document.getElementById('percentage').value = percentage.toFixed(2) + '%';
+  document.getElementById('grade').value = grade;
+}
+</script>
+
+</body>
+</html>
