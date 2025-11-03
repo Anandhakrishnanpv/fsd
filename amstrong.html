@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Armstrong Number Checker</title>
+  <style>
+    body{font-family:Arial;display:flex;min-height:100vh;align-items:center;justify-content:center;background:#f6f8fb}
+    .card{background:#fff;padding:20px;border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,0.08);width:320px}
+    input, button{width:100%;padding:8px;margin-top:8px;border-radius:6px;border:1px solid #ccc}
+    .result{margin-top:12px;font-weight:700}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h3>Armstrong Number Checker</h3>
+    <input id="num" type="number" placeholder="Enter a positive integer" />
+    <button id="check">Check</button>
+    <div id="result" class="result"></div>
+
+    <hr>
+    <label>Quick demo:</label>
+    <button id="demo1">Test 153</button>
+    <button id="demo2">Test 9474</button>
+  </div>
+
+  <script>
+    function isArmstrong(n){
+      if(!Number.isInteger(n) || n < 0) return false;
+      const s = String(n);
+      const p = s.length;
+      let sum = 0;
+      for(let ch of s){
+        const d = Number(ch);
+        sum += Math.pow(d, p);
+      }
+      return sum === n;
+    }
+
+    function showResult(n){
+      const r = document.getElementById('result');
+      if(n === '') { r.textContent = ''; return; }
+      const val = Number(n);
+      if(!Number.isInteger(val) || val < 0){
+        r.textContent = 'Enter a non-negative integer.';
+        return;
+      }
+      if(isArmstrong(val)){
+        r.textContent = val + ' is an Armstrong number ✅';
+      } else {
+        r.textContent = val + ' is NOT an Armstrong number ❌';
+      }
+    }
+
+    document.getElementById('check').addEventListener('click', () => {
+      showResult(document.getElementById('num').value);
+    });
+
+    document.getElementById('demo1').addEventListener('click', () => { showResult(153); });
+    document.getElementById('demo2').addEventListener('click', () => { showResult(9474); });
+  </script>
+</body>
+</html>

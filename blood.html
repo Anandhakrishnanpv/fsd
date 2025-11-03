@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blood Donation Form</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f6fa;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    form {
+      background: white;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      width: 350px;
+    }
+    h2 {
+      text-align: center;
+      color: #d63031;
+    }
+    label {
+      display: block;
+      margin-top: 10px;
+      font-weight: bold;
+    }
+    input, select {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 15px;
+      background: #d63031;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #b71c1c;
+    }
+    .error {
+      color: red;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <form id="bloodForm" onsubmit="return validateForm()">
+    <h2>Blood Donation Form</h2>
+
+    <label>Full Name:</label>
+    <input type="text" id="name" placeholder="Enter your name">
+
+    <label>Email:</label>
+    <input type="email" id="email" placeholder="Enter your email">
+
+    <label>Age:</label>
+    <input type="number" id="age" placeholder="Enter your age">
+
+    <label>Blood Group:</label>
+    <select id="bloodGroup">
+      <option value="">Select</option>
+      <option>A+</option>
+      <option>A-</option>
+      <option>B+</option>
+      <option>B-</option>
+      <option>O+</option>
+      <option>O-</option>
+      <option>AB+</option>
+      <option>AB-</option>
+    </select>
+
+    <label>Gender:</label>
+    <input type="radio" name="gender" value="Male"> Male
+    <input type="radio" name="gender" value="Female"> Female
+
+    <label>
+      <input type="checkbox" id="agree"> I confirm that I am healthy and willing to donate blood
+    </label>
+
+    <div id="errorMsg" class="error"></div>
+
+    <button type="submit">Submit</button>
+  </form>
+
+  <script>
+    function validateForm() {
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const age = document.getElementById("age").value;
+      const bloodGroup = document.getElementById("bloodGroup").value;
+      const gender = document.querySelector('input[name="gender"]:checked');
+      const agree = document.getElementById("agree").checked;
+      const errorMsg = document.getElementById("errorMsg");
+
+      if (name === "" || email === "" || age === "" || bloodGroup === "" || !gender) {
+        errorMsg.textContent = "⚠️ Please fill all required fields.";
+        return false;
+      }
+
+      if (age < 18) {
+        errorMsg.textContent = "⚠️ You must be at least 18 years old to donate blood.";
+        return false;
+      }
+
+      if (!agree) {
+        errorMsg.textContent = "⚠️ You must confirm that you are healthy.";
+        return false;
+      }
+
+      errorMsg.textContent = "";
+      alert("✅ Form submitted successfully! Thank you for your donation.");
+      return true;
+    }
+  </script>
+</body>
+</html>

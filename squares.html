@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Square Calculator</title>
+  <style>
+    body { font-family: Arial; background:#f4f4f8; display:flex; align-items:center; justify-content:center; height:100vh; }
+    .box { background:white; padding:20px; border-radius:8px; box-shadow:0 4px 12px rgba(0,0,0,0.1); width:300px; text-align:center; }
+    input, button { width:100%; padding:8px; margin-top:10px; border-radius:6px; border:1px solid #ccc; }
+    .result { margin-top:15px; font-weight:bold; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h3>Square Calculator</h3>
+    <input type="text" id="numbers" placeholder="Enter numbers separated by spaces" />
+    <button onclick="calculateSquares()">Calculate Squares</button>
+    <div id="result" class="result"></div>
+  </div>
+
+  <script>
+    function calculateSquares() {
+      const input = document.getElementById("numbers").value.trim();
+      const result = document.getElementById("result");
+
+      if (!input) {
+        result.textContent = "Please enter some numbers.";
+        return;
+      }
+
+      const nums = input.split(" ").map(Number);
+      if (nums.some(isNaN)) {
+        result.textContent = "Invalid input. Enter only numbers.";
+        return;
+      }
+
+      const squares = nums.map(n => n * n);
+      result.textContent = "Squares: " + squares.join(", ");
+    }
+  </script>
+</body>
+</html>

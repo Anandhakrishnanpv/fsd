@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Simple Sign-up Form</title>
+  <style>
+    body{font-family:Arial, Helvetica, sans-serif;background:#f4f4f8;padding:30px}
+    .box{max-width:420px;margin:0 auto;background:#fff;padding:18px;border-radius:8px;box-shadow:0 4px 12px rgba(0,0,0,0.06)}
+    label{display:block;margin:10px 0 6px}
+    input[type=text],input[type=password],input[type=email]{width:100%;padding:8px;border:1px solid #ccc;border-radius:4px}
+    .row{display:flex;gap:10px;align-items:center}
+    .msg{color:#b00020;font-size:0.9rem;margin-top:6px}
+    .ok{color:green}
+    button{margin-top:12px;padding:10px 14px;border:none;background:#0b63d6;color:#fff;border-radius:5px;cursor:pointer}
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2>Sign up</h2>
+    <form id="f">
+      <label for="email">Email</label>
+      <input id="email" type="email" placeholder="you@example.com">
+      <div id="em" class="msg"></div>
+
+      <label for="pw">Password</label>
+      <input id="pw" type="password" placeholder="min 8 chars">
+      <div id="pwmsg" class="msg"></div>
+
+      <label>Account type</label>
+      <div class="row">
+        <label><input type="radio" name="acct" value="personal"> Personal</label>
+        <label><input type="radio" name="acct" value="business"> Business</label>
+      </div>
+      <div id="radmsg" class="msg"></div>
+
+      <label><input id="t" type="checkbox"> I agree to terms</label>
+      <div id="chkmsg" class="msg"></div>
+
+      <button type="submit">Create</button>
+    </form>
+  </div>
+
+  <script>
+    const form = document.getElementById('f');
+    const email = document.getElementById('email');
+    const pw = document.getElementById('pw');
+    const em = document.getElementById('em');
+    const pwmsg = document.getElementById('pwmsg');
+    const radmsg = document.getElementById('radmsg');
+    const chkmsg = document.getElementById('chkmsg');
+
+    function validEmail(v){
+      return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+    }
+
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      em.textContent = pwmsg.textContent = radmsg.textContent = chkmsg.textContent = '';
+
+      let ok = true;
+      if(!email.value.trim()){ em.textContent = 'Email required'; ok = false; }
+      else if(!validEmail(email.value.trim())){ em.textContent = 'Enter a valid email'; ok = false; }
+
+      if(!pw.value){ pwmsg.textContent = 'Password required'; ok = false; }
+      else if(pw.value.length < 8){ pwmsg.textContent = 'Password must be at least 8 characters'; ok = false; }
+
+      const chosen = document.querySelector('input[name="acct"]:checked');
+      if(!chosen){ radmsg.textContent = 'Select account type'; ok = false; }
+
+      if(!document.getElementById('t').checked){ chkmsg.textContent = 'You must accept terms'; ok = false; }
+
+      if(!ok) return;
+
+      // simple success action
+      alert('Account created successfully!');
+      form.reset();
+    });
+  </script>
+</body>
+</html>
